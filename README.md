@@ -1,4 +1,4 @@
-# Hi there, I'm Aljay 👋
+# Hi there, I'm Aljayz 👋
 
 **Software Architect · Full-Stack & Systems Developer · BS Computer Science (Cum Laude)**
 
