@@ -27,10 +27,9 @@ I build resilient full-stack applications, distributed and parallel systems, loc
 ### 📊 GitHub Stats
 
 <p align="left">
-  <img height="155" src="./profile/stats.svg" alt="GitHub Stats" />
+  <img height="155" src="./profile/stats.svg" alt="GitHub Stats & Total Contributions" />
   <img height="155" src="./profile/top-langs.svg" alt="Top Languages" />
 </p>
-
 
 ---
 
