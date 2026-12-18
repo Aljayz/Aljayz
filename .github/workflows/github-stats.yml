@@ -30,7 +30,7 @@ jobs:
           GH_USER: Aljayz
         run: |
           mkdir -p profile
-          node --input-type=module -e '
+          node --input-type=module - <<'EOF'
             import fs from "node:fs";
 
             const token = process.env.GH_TOKEN;
@@ -98,23 +98,32 @@ jobs:
             const totalContribs = cc.contributionCalendar.totalContributions || 0;
 
             const esc = (s) =>
-              String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'"&#39;: "&#39;" }[c]));
+              String(s).replace(/[&<>"']/g, (c) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              }[c]));
 
-            const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="195" viewBox="0 0 420 195" fill="none">
-              <rect width="420" height="195" rx="6" fill="#1a1b27"/>
+            // Combined Stats + Total Contributions SVG
+            const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="580" height="195" viewBox="0 0 580 195" fill="none">
+              <rect width="580" height="195" rx="6" fill="#1a1b27"/>
+              
+              <!-- Left Panel: Stats -->
               <text x="25" y="38" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="700">${esc(user.name || login)}&apos;s GitHub Stats</text>
-              <text x="25" y="76" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Total Contributions (1y): <tspan fill="#bf91f3" font-weight="700">${totalContribs.toLocaleString()}</tspan></text>
-              <text x="25" y="102" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Commits (incl. private): <tspan fill="#70a5fd" font-weight="700">${commits.toLocaleString()}</tspan></text>
-              <text x="25" y="128" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Pull Requests: <tspan fill="#38bdf8" font-weight="700">${prs.toLocaleString()}</tspan>   Issues: <tspan fill="#38bdf8" font-weight="700">${issues.toLocaleString()}</tspan></text>
-              <text x="25" y="154" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Total Stars: <tspan fill="#e0af68" font-weight="700">${stars.toLocaleString()}</tspan>   Repos: <tspan fill="#e0af68" font-weight="700">${user.repositories.totalCount}</tspan></text>
-              <text x="25" y="180" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11">Updated via GitHub Actions (private &amp; org scoped)</text>
-            </svg>`;
+              <text x="25" y="76" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Commits (incl. private): <tspan fill="#70a5fd" font-weight="700">${commits.toLocaleString()}</tspan></text>
+              <text x="25" y="102" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Pull Requests: <tspan fill="#38bdf8" font-weight="700">${prs.toLocaleString()}</tspan>   Issues: <tspan fill="#38bdf8" font-weight="700">${issues.toLocaleString()}</tspan></text>
+              <text x="25" y="128" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Total Stars: <tspan fill="#e0af68" font-weight="700">${stars.toLocaleString()}</tspan>   Repos: <tspan fill="#e0af68" font-weight="700">${user.repositories.totalCount}</tspan></text>
+              <text x="25" y="168" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11">Updated via GitHub Actions (private &amp; org scoped)</text>
 
-            const contribSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="195" viewBox="0 0 280 195" fill="none">
-              <rect width="280" height="195" rx="6" fill="#1a1b27"/>
-              <text x="140" y="76" text-anchor="middle" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="34" font-weight="700">${totalContribs.toLocaleString()}</text>
-              <text x="140" y="114" text-anchor="middle" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="600">Total Contributions</text>
-              <text x="140" y="140" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11.5">Past year (incl. private &amp; org)</text>
+              <!-- Vertical Divider -->
+              <line x1="365" y1="26" x2="365" y2="169" stroke="#2c2e43" stroke-width="1.5"/>
+
+              <!-- Right Panel: Total Contributions -->
+              <text x="472" y="88" text-anchor="middle" fill="#bf91f3" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="38" font-weight="700">${totalContribs.toLocaleString()}</text>
+              <text x="472" y="120" text-anchor="middle" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="600">Total Contributions</text>
+              <text x="472" y="142" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11.5">Past year (incl. private)</text>
             </svg>`;
 
             const langTotals = new Map();
@@ -156,13 +165,12 @@ jobs:
             </svg>`;
 
             fs.writeFileSync("profile/stats.svg", statsSvg);
-            fs.writeFileSync("profile/contributions.svg", contribSvg);
             fs.writeFileSync("profile/top-langs.svg", langsSvg);
-          '
+          EOF
 
       - name: Commit and push updated SVGs
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg profile/contributions.svg profile/top-langs.svg
+          git add profile/stats.svg profile/top-langs.svg
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update GitHub stats SVGs" && git push)
