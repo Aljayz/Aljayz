@@ -2,9 +2,8 @@ name: Update GitHub Stats SVGs
 
 on:
   schedule:
-    # Runs once every day at 00:00 UTC (8:00 AM PST)
     - cron: "0 0 * * *"
-  workflow_dispatch: # Lets you trigger it manually from the Actions tab
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -23,101 +22,147 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "20"
 
-      - name: Checkout github-readme-stats
-        uses: actions/checkout@v4
-        with:
-          repository: anuraghazra/github-readme-stats
-          path: grs
-
-      - name: Install dependencies
-        working-directory: ./grs
-        run: npm ci
-
-      - name: Generate Stats, Contributions, and Top Languages SVGs
-        working-directory: ./grs
+      - name: Generate stats SVGs
         env:
-          PAT_1: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_USER: Aljayz
         run: |
-          mkdir -p ../profile
+          mkdir -p profile
           node --input-type=module -e '
-            import fs from "fs";
-            import { fetchStats } from "./src/fetchers/stats.js";
-            import { fetchTopLanguages } from "./src/fetchers/top-languages.js";
-            import { renderStatsCard } from "./src/cards/stats.js";
-            import { renderTopLanguages } from "./src/cards/top-languages.js";
+            import fs from "node:fs";
 
-            const username = "Aljayz";
+            const token = process.env.GH_TOKEN;
+            const login = process.env.GH_USER;
+            if (!token) throw new Error("Missing GH_TOKEN secret");
 
-            // 1. Fetch and render main stats card (includes private & org commits)
-            const stats = await fetchStats(username, true, [], true);
-            const statsSvg = renderStatsCard(stats, {
-              show_icons: true,
-              hide_border: true,
-              theme: "tokyonight",
-              include_all_commits: true,
-            });
-            fs.writeFileSync("../profile/stats.svg", statsSvg);
-
-            // 2. Fetch and render top languages card (includes private repos)
-            const topLangs = await fetchTopLanguages(username, [], 1, 0);
-            const langsSvg = renderTopLanguages(topLangs, {
-              layout: "compact",
-              langs_count: 8,
-              hide_border: true,
-              theme: "tokyonight",
-            });
-            fs.writeFileSync("../profile/top-langs.svg", langsSvg);
-
-            // 3. Fetch total contributions (public + private + org via PAT_1 GraphQL)
-            const ghRes = await fetch("https://api.github.com/graphql", {
-              method: "POST",
-              headers: {
-                Authorization: `bearer ${process.env.PAT_1}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                query: `
-                  query($login: String!) {
-                    user(login: $login) {
-                      contributionsCollection {
-                        contributionCalendar {
-                          totalContributions
+            const query = `
+              query($login: String!) {
+                user(login: $login) {
+                  name
+                  contributionsCollection {
+                    totalCommitContributions
+                    restrictedContributionsCount
+                    totalPullRequestContributions
+                    totalIssueContributions
+                    totalRepositoryContributions
+                    contributionCalendar {
+                      totalContributions
+                    }
+                  }
+                  repositories(first: 100, ownerAffiliations: [OWNER, ORGANIZATION_MEMBER], orderBy: {field: STARGAZERS, direction: DESC}) {
+                    totalCount
+                    nodes {
+                      name
+                      isFork
+                      stargazerCount
+                      primaryLanguage { name }
+                      languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                        edges {
+                          size
+                          node { name }
                         }
                       }
                     }
                   }
-                `,
-                variables: { login: username },
-              }),
+                }
+              }
+            `;
+
+            const res = await fetch("https://api.github.com/graphql", {
+              method: "POST",
+              headers: {
+                Authorization: `bearer ${token}`,
+                "Content-Type": "application/json",
+                "User-Agent": "aljayz-stats-action",
+              },
+              body: JSON.stringify({ query, variables: { login } }),
             });
-            const ghJson = await ghRes.json();
-            const totalContribs =
-              ghJson?.data?.user?.contributionsCollection?.contributionCalendar
-                ?.totalContributions ?? 0;
 
-            const contribSvg = `
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="195" viewBox="0 0 320 195" fill="none">
-  <rect x="0.5" y="0.5" width="319" height="194" rx="4.5" fill="#1a1b27" stroke="#2c2e43" stroke-opacity="0"/>
-  <text x="160" y="76" text-anchor="middle" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="34" font-weight="700">
-    ${totalContribs.toLocaleString()}
-  </text>
-  <text x="160" y="114" text-anchor="middle" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="600">
-    Total Contributions
-  </text>
-  <text x="160" y="138" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11.5">
-    Past year (incl. private &amp; org)
-  </text>
-</svg>`.trim();
+            const json = await res.json();
+            if (json.errors) {
+              throw new Error("GraphQL error: " + JSON.stringify(json.errors));
+            }
 
-            fs.writeFileSync("../profile/contributions.svg", contribSvg);
+            const user = json.data.user;
+            const cc = user.contributionsCollection;
+            const repos = user.repositories.nodes;
+
+            const stars = repos.reduce((sum, r) => sum + (r.stargazerCount || 0), 0);
+            const commits =
+              (cc.totalCommitContributions || 0) +
+              (cc.restrictedContributionsCount || 0);
+            const prs = cc.totalPullRequestContributions || 0;
+            const issues = cc.totalIssueContributions || 0;
+            const totalContribs = cc.contributionCalendar.totalContributions || 0;
+
+            const esc = (s) =>
+              String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'"&#39;: "&#39;" }[c]));
+
+            const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="195" viewBox="0 0 420 195" fill="none">
+              <rect width="420" height="195" rx="6" fill="#1a1b27"/>
+              <text x="25" y="38" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="700">${esc(user.name || login)}&apos;s GitHub Stats</text>
+              <text x="25" y="76" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Total Contributions (1y): <tspan fill="#bf91f3" font-weight="700">${totalContribs.toLocaleString()}</tspan></text>
+              <text x="25" y="102" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Commits (incl. private): <tspan fill="#70a5fd" font-weight="700">${commits.toLocaleString()}</tspan></text>
+              <text x="25" y="128" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Pull Requests: <tspan fill="#38bdf8" font-weight="700">${prs.toLocaleString()}</tspan>   Issues: <tspan fill="#38bdf8" font-weight="700">${issues.toLocaleString()}</tspan></text>
+              <text x="25" y="154" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14">Total Stars: <tspan fill="#e0af68" font-weight="700">${stars.toLocaleString()}</tspan>   Repos: <tspan fill="#e0af68" font-weight="700">${user.repositories.totalCount}</tspan></text>
+              <text x="25" y="180" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11">Updated via GitHub Actions (private &amp; org scoped)</text>
+            </svg>`;
+
+            const contribSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="195" viewBox="0 0 280 195" fill="none">
+              <rect width="280" height="195" rx="6" fill="#1a1b27"/>
+              <text x="140" y="76" text-anchor="middle" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="34" font-weight="700">${totalContribs.toLocaleString()}</text>
+              <text x="140" y="114" text-anchor="middle" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="600">Total Contributions</text>
+              <text x="140" y="140" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11.5">Past year (incl. private &amp; org)</text>
+            </svg>`;
+
+            const langTotals = new Map();
+            for (const r of repos) {
+              if (r.isFork) continue;
+              for (const edge of r.languages?.edges || []) {
+                const name = edge.node?.name;
+                if (!name) continue;
+                langTotals.set(name, (langTotals.get(name) || 0) + edge.size);
+              }
+            }
+            const sortedLangs = [...langTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+            const totalBytes = sortedLangs.reduce((s, [, v]) => s + v, 0) || 1;
+            const palette = ["#f7df1e", "#3572a5", "#3178c6", "#e34c26", "#f34b7d", "#00add8", "#dea584", "#89e051"];
+
+            let xCursor = 25;
+            const barSegments = sortedLangs.map(([, bytes], i) => {
+              const w = Math.max(4, Math.round((bytes / totalBytes) * 350));
+              const seg = `<rect x="${xCursor}" y="56" width="${w}" height="10" rx="2" fill="${palette[i % palette.length]}"/>`;
+              xCursor += w + 2;
+              return seg;
+            }).join("");
+
+            const rows = sortedLangs.map(([name, bytes], i) => {
+              const col = i < 4 ? 0 : 1;
+              const row = i % 4;
+              const x = 25 + col * 185;
+              const y = 96 + row * 22;
+              const pct = ((bytes / totalBytes) * 100).toFixed(2);
+              return `<circle cx="${x + 5}" cy="${y - 4}" r="5" fill="${palette[i % palette.length]}"/>
+                      <text x="${x + 16}" y="${y}" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">${esc(name)} ${pct}%</text>`;
+            }).join("");
+
+            const langsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="195" viewBox="0 0 420 195" fill="none">
+              <rect width="420" height="195" rx="6" fill="#1a1b27"/>
+              <text x="25" y="38" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="700">Most Used Languages</text>
+              ${barSegments}
+              ${rows}
+            </svg>`;
+
+            fs.writeFileSync("profile/stats.svg", statsSvg);
+            fs.writeFileSync("profile/contributions.svg", contribSvg);
+            fs.writeFileSync("profile/top-langs.svg", langsSvg);
           '
 
       - name: Commit and push updated SVGs
         run: |
-          rm -rf grs
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg profile/top-langs.svg profile/contributions.svg
+          git add profile/stats.svg profile/contributions.svg profile/top-langs.svg
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update GitHub stats SVGs" && git push)
