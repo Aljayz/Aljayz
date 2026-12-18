@@ -1,0 +1,80 @@
+name: Update GitHub Stats SVGs
+
+on:
+  schedule:
+    # Runs once every day at 00:00 UTC (8:00 AM PST)
+    - cron: "0 0 * * *"
+  workflow_dispatch: # Lets you trigger it manually from the Actions tab
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Checkout github-readme-stats
+        uses: actions/checkout@v4
+        with:
+          repository: anuraghazra/github-readme-stats
+          path: grs
+
+      - name: Install dependencies
+        working-directory: ./grs
+        run: npm ci
+
+      - name: Generate Stats and Top Languages SVGs
+        working-directory: ./grs
+        env:
+          PAT_1: ${{ secrets.GH_TOKEN }}
+        run: |
+          mkdir -p ../profile
+          node --input-type=module -e '
+            import fs from "fs";
+            import { fetchStats } from "./src/fetchers/stats.js";
+            import { fetchTopLanguages } from "./src/fetchers/top-languages.js";
+            import { renderStatsCard } from "./src/cards/stats.js";
+            import { renderTopLanguages } from "./src/cards/top-languages.js";
+
+            const username = "Aljayz";
+
+            // 1. Fetch and render main stats card (includes private & org commits)
+            const stats = await fetchStats(username, true, [], true);
+            const statsSvg = renderStatsCard(stats, {
+              show_icons: true,
+              hide_border: true,
+              theme: "tokyonight",
+              include_all_commits: true,
+            });
+            fs.writeFileSync("../profile/stats.svg", statsSvg);
+
+            // 2. Fetch and render top languages card (includes private repos)
+            const topLangs = await fetchTopLanguages(username, [], 1, 0);
+            const langsSvg = renderTopLanguages(topLangs, {
+              layout: "compact",
+              langs_count: 8,
+              hide_border: true,
+              theme: "tokyonight",
+            });
+            fs.writeFileSync("../profile/top-langs.svg", langsSvg);
+          '
+
+      - name: Commit and push updated SVGs
+        run: |
+          rm -rf grs
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/top-langs.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update GitHub stats SVGs" && git push)
