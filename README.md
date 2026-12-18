@@ -27,8 +27,8 @@ I build resilient full-stack applications, distributed and parallel systems, loc
 ### 📊 GitHub Stats
 
 <p align="left">
-  <img height="155" src="https://github-readme-stats.vercel.app/api?username=Aljayz&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Stats" />
-  <img height="155" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aljayz&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+  <img height="155" src="./profile/stats.svg" alt="GitHub Stats" />
+  <img height="155" src="./profile/top-langs.svg" alt="Top Languages" />
 </p>
 
 
