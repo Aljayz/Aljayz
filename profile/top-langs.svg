@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="195" viewBox="0 0 420 195" fill="none">
-    <rect width="420" height="195" rx="6" fill="#1a1b27"/>
-    <text x="25" y="38" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="700">Most Used Languages</text>
-    <rect x="25" y="56" width="169" height="10" rx="2" fill="#f7df1e"/><rect x="196" y="56" width="75" height="10" rx="2" fill="#3572a5"/><rect x="273" y="56" width="46" height="10" rx="2" fill="#3178c6"/><rect x="321" y="56" width="17" height="10" rx="2" fill="#e34c26"/><rect x="340" y="56" width="17" height="10" rx="2" fill="#f34b7d"/><rect x="359" y="56" width="9" height="10" rx="2" fill="#00add8"/><rect x="370" y="56" width="9" height="10" rx="2" fill="#dea584"/><rect x="381" y="56" width="7" height="10" rx="2" fill="#89e051"/>
-    <circle cx="30" cy="92" r="5" fill="#f7df1e"/>
-            <text x="41" y="96" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">TypeScript 48.41%</text><circle cx="30" cy="114" r="5" fill="#3572a5"/>
-            <text x="41" y="118" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">Python 21.50%</text><circle cx="30" cy="136" r="5" fill="#3178c6"/>
-            <text x="41" y="140" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">JavaScript 13.16%</text><circle cx="30" cy="158" r="5" fill="#e34c26"/>
-            <text x="41" y="162" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">Rust 5.00%</text><circle cx="215" cy="92" r="5" fill="#f34b7d"/>
-            <text x="226" y="96" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">Typst 4.82%</text><circle cx="215" cy="114" r="5" fill="#00add8"/>
-            <text x="226" y="118" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">C++ 2.64%</text><circle cx="215" cy="136" r="5" fill="#dea584"/>
-            <text x="226" y="140" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">HTML 2.51%</text><circle cx="215" cy="158" r="5" fill="#89e051"/>
-            <text x="226" y="162" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12">Vue 1.96%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="215" viewBox="0 0 420 215" fill="none">
+    <rect width="420" height="215" rx="6" fill="#1a1b27"/>
+    <text x="25" y="34" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="18" font-weight="700">Most Used Languages</text>
+    <rect x="25" y="58" width="169" height="10" rx="2" fill="#f7df1e"/><rect x="196" y="58" width="75" height="10" rx="2" fill="#3572a5"/><rect x="273" y="58" width="46" height="10" rx="2" fill="#3178c6"/><rect x="321" y="58" width="17" height="10" rx="2" fill="#e34c26"/><rect x="340" y="58" width="17" height="10" rx="2" fill="#f34b7d"/><rect x="359" y="58" width="9" height="10" rx="2" fill="#00add8"/><rect x="370" y="58" width="9" height="10" rx="2" fill="#dea584"/><rect x="381" y="58" width="7" height="10" rx="2" fill="#89e051"/>
+    <circle cx="30" cy="100" r="5" fill="#f7df1e"/>
+            <text x="41" y="104" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">TypeScript 48.41%</text><circle cx="30" cy="124" r="5" fill="#3572a5"/>
+            <text x="41" y="128" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">Python 21.50%</text><circle cx="30" cy="148" r="5" fill="#3178c6"/>
+            <text x="41" y="152" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">JavaScript 13.16%</text><circle cx="30" cy="172" r="5" fill="#e34c26"/>
+            <text x="41" y="176" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">Rust 5.00%</text><circle cx="215" cy="100" r="5" fill="#f34b7d"/>
+            <text x="226" y="104" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">Typst 4.82%</text><circle cx="215" cy="124" r="5" fill="#00add8"/>
+            <text x="226" y="128" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">C++ 2.64%</text><circle cx="215" cy="148" r="5" fill="#dea584"/>
+            <text x="226" y="152" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">HTML 2.51%</text><circle cx="215" cy="172" r="5" fill="#89e051"/>
+            <text x="226" y="176" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">Vue 1.96%</text>
   </svg>
