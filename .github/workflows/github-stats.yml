@@ -35,7 +35,7 @@ jobs:
         working-directory: ./grs
         run: npm ci
 
-      - name: Generate Stats and Top Languages SVGs
+      - name: Generate Stats, Contributions, and Top Languages SVGs
         working-directory: ./grs
         env:
           PAT_1: ${{ secrets.GH_TOKEN }}
@@ -69,6 +69,49 @@ jobs:
               theme: "tokyonight",
             });
             fs.writeFileSync("../profile/top-langs.svg", langsSvg);
+
+            // 3. Fetch total contributions (public + private + org via PAT_1 GraphQL)
+            const ghRes = await fetch("https://api.github.com/graphql", {
+              method: "POST",
+              headers: {
+                Authorization: `bearer ${process.env.PAT_1}`,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                query: `
+                  query($login: String!) {
+                    user(login: $login) {
+                      contributionsCollection {
+                        contributionCalendar {
+                          totalContributions
+                        }
+                      }
+                    }
+                  }
+                `,
+                variables: { login: username },
+              }),
+            });
+            const ghJson = await ghRes.json();
+            const totalContribs =
+              ghJson?.data?.user?.contributionsCollection?.contributionCalendar
+                ?.totalContributions ?? 0;
+
+            const contribSvg = `
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="195" viewBox="0 0 320 195" fill="none">
+  <rect x="0.5" y="0.5" width="319" height="194" rx="4.5" fill="#1a1b27" stroke="#2c2e43" stroke-opacity="0"/>
+  <text x="160" y="76" text-anchor="middle" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="34" font-weight="700">
+    ${totalContribs.toLocaleString()}
+  </text>
+  <text x="160" y="114" text-anchor="middle" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="600">
+    Total Contributions
+  </text>
+  <text x="160" y="138" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="11.5">
+    Past year (incl. private &amp; org)
+  </text>
+</svg>`.trim();
+
+            fs.writeFileSync("../profile/contributions.svg", contribSvg);
           '
 
       - name: Commit and push updated SVGs
@@ -76,5 +119,5 @@ jobs:
           rm -rf grs
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg profile/top-langs.svg
+          git add profile/stats.svg profile/top-langs.svg profile/contributions.svg
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update GitHub stats SVGs" && git push)
