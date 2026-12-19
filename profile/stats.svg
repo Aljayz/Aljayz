@@ -10,7 +10,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1" stroke="#bf91f3" stroke-width="1.8" stroke-linecap="round"/></svg>
         </g>
         <text x="52" y="66" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13.5" font-weight="500">Commits (incl. private):</text>
-        <text x="335" y="66" text-anchor="end" fill="#bf91f3" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="700">643</text>
+        <text x="335" y="66" text-anchor="end" fill="#bf91f3" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="700">647</text>
       
         <g transform="translate(25, 79)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="6" r="2.2" stroke="#bf91f3" stroke-width="1.7"/><circle cx="7" cy="18" r="2.2" stroke="#bf91f3" stroke-width="1.7"/><circle cx="17" cy="18" r="2.2" stroke="#bf91f3" stroke-width="1.7"/><path d="M7 8.2v7.6M17 15.8V10a3 3 0 0 0-3-3h-2" stroke="#bf91f3" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -34,7 +34,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v17H6.5A1.5 1.5 0 0 0 5 21.5v-17Zm0 14.5h14M8.5 7h7" stroke="#bf91f3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </g>
         <text x="52" y="174" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13.5" font-weight="500">Repos:</text>
-        <text x="335" y="174" text-anchor="end" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="700">39</text>
+        <text x="335" y="174" text-anchor="end" fill="#70a5fd" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="14" font-weight="700">40</text>
       
 
     <!-- Divider 1: Stats vs Rank -->
@@ -51,7 +51,7 @@
         stroke-width="8"
         stroke-linecap="round"
         stroke-dasharray="276.46"
-        stroke-dashoffset="224.03"
+        stroke-dashoffset="223.95"
         transform="rotate(-90)"
         fill="none"
       />
@@ -62,7 +62,7 @@
     <line x1="490" y1="24" x2="490" y2="191" stroke="#2c2e43" stroke-width="1.5"/>
 
     <!-- Contributions Summary -->
-    <text x="555" y="92" text-anchor="middle" fill="#bf91f3" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="32" font-weight="700">723</text>
+    <text x="555" y="92" text-anchor="middle" fill="#bf91f3" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="32" font-weight="700">728</text>
     <text x="555" y="122" text-anchor="middle" fill="#a9b1d6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5" font-weight="600">Contributions</text>
     <text x="555" y="142" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10.5">Past year</text>
     <text x="555" y="157" text-anchor="middle" fill="#7a82a6" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="10.5">(incl. private)</text>
