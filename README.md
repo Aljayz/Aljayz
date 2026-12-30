@@ -1,6 +1,6 @@
 # Hi there, I'm Aljayz 👋
 
-**Software Architect · Full-Stack & Systems Developer · BS Computer Science (Cum Laude)**
+**Full-Stack Developer · BS Computer Science (Cum Laude)**
 
 I build resilient full-stack applications, distributed and parallel systems, local-first tools, and pragmatic automation workflows—often engineered to run lean on open-source stacks and free/low-cost cloud tiers.
 
