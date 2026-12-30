@@ -6,6 +6,12 @@ I build resilient full-stack applications, distributed and parallel systems, loc
 
 ---
 
+### 💼 Portfolio
+</a>
+  <a href="https://aljayz.vercel.app">
+    <img src="https://img.shields.io/badge/Portfolio-aljayz.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
+</a>
+
 ### 🛠️ Tech Stack & Tooling
 
 * **Languages:** TypeScript, JavaScript (ES6+), Python, C++, Rust, SQL, Bash, Typst
@@ -33,7 +39,7 @@ I build resilient full-stack applications, distributed and parallel systems, loc
 
 ---
 
-### 📫 Contact & Links
+### 📫 Contact
 
 <p align="left">
   <a href="mailto:albertjaybarororosique@gmail.com">
@@ -41,13 +47,6 @@ I build resilient full-stack applications, distributed and parallel systems, loc
   </a>
   <a href="https://www.linkedin.com/in/albert-jay-rosique-4bb141327/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://aljayz.vercel.app">
-    <img src="https://img.shields.io/badge/Portfolio-aljayz.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="https://github.com/Aljayz">
-    <img src="https://img.shields.io/badge/GitHub-Aljayz-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
   <a href="https://www.facebook.com/aljaytbit">
     <img src="https://img.shields.io/badge/Facebook-aljaytbit-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" />
   </a>
